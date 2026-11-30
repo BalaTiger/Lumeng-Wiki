@@ -8,8 +8,8 @@ const digest=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const keys=(obj,allowed,label)=>{if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error(label+': expected object');for(const key of Object.keys(obj))if(!allowed.includes(key))throw Error(label+': unexpected field '+key);};
 const requiredText=(value,label)=>{if(typeof value!=='string'||!value.trim()||value.length>3000)throw Error('Invalid text '+label);};
 const approvedSlugs=['credit-points','brilliant-diamonds','primal-crystal'];
-const approvedCharacters=["he-yulian","frieze","panacea","luoxi","lita","mofei","daliya","beiyi","shilin","lilang","ameng","haila","take","aiti","mata","litlisi"];
-const approvedCharacterNames=["何雨莲","弗莉兹","潘娜西娅","洛夕","莉塔","摩菲","达里娅","贝伊","诗凛","璃琅","阿萌","海拉","塔可","艾提","玛塔","莉特莉丝"];
+const approvedCharacters=["he-yulian","frieze","panacea","luoxi","lita","mofei","daliya","beiyi","shilin","lilang","ameng","haila","take","aiti","mata","litlisi","sela","buleizi"];
+const approvedCharacterNames=["何雨莲","弗莉兹","潘娜西娅","洛夕","莉塔","摩菲","达里娅","贝伊","诗凛","璃琅","阿萌","海拉","塔可","艾提","玛塔","莉特莉丝","瑟拉","布雷兹"];
 const approvedFields=['name','type','description'];
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function validate(publicData,release,game,gameBytes){
@@ -80,10 +80,10 @@ export function build({preview=false,output=path.join(root,'dist')}={}){
  const gameBytes=fs.readFileSync(path.join(root,'content/game.json')),game=JSON.parse(gameBytes);
  validate(publicData,release,game,gameBytes);requirePublishable(release,preview,game.characters);
  const collectionBytes=fs.readFileSync(path.join(root,'content/collections.json'));if(digest(collectionBytes)!=='813b5ee9bf265183f828ba553920f983a7b584d944db2a6b0b4a13d3104ff513')throw Error('Unreviewed collection content');const collections=JSON.parse(collectionBytes).records;
- const acquisitionBytes=fs.readFileSync(path.join(root,'content/acquisition.json'));if(digest(acquisitionBytes)!=='9bed149a0ef97ddf0a64ba48d294ee7d6d0c3cd3764597a6e07ea00b8a10cc26')throw Error('Unreviewed acquisition content');const acquisition=JSON.parse(acquisitionBytes);
- const atlasBytes=fs.readFileSync(path.join(root,'content/map-atlas.json'));if(digest(atlasBytes)!=='0e16ce51d3f00baa502bbbd68f019657443531d15978c6f5eab2023d4f0894c1')throw Error('Unreviewed map atlas');const mapAtlas=JSON.parse(atlasBytes);
- const publicationBytes=fs.readFileSync(path.join(root,'content/character-publication.json'));if(digest(publicationBytes)!=='b258e26cbde3da72e1336be22f1d0c56696185bb1f627afd87282b1637424630')throw Error('Unreviewed character publication facts');const publication=JSON.parse(publicationBytes),publicationBySlug=new Map(publication.characters.map(c=>[c.slug,c]));
- const extraBytes=fs.readFileSync(path.join(root,'content/extra.json'));if(digest(extraBytes)!=='8af9bf71678c840103d88cc150e3dea8d6fa3c529d45c9089882bfb3835d5f83')throw Error('Unreviewed extra UI content');const extra=JSON.parse(extraBytes);
+ const acquisitionBytes=fs.readFileSync(path.join(root,'content/acquisition.json'));if(digest(acquisitionBytes)!=='dbc3e951ff1d59ffe502eb1c5f6e243538b0f3dd4f5b62854c9e2d43e439f1c0')throw Error('Unreviewed acquisition content');const acquisition=JSON.parse(acquisitionBytes);
+ const atlasBytes=fs.readFileSync(path.join(root,'content/map-atlas.json'));if(digest(atlasBytes)!=='ae7995450901fbec251bfc4548689d744153794368b30c524a4f80a30f1f5fb1')throw Error('Unreviewed map atlas');const mapAtlas=JSON.parse(atlasBytes);
+ const publicationBytes=fs.readFileSync(path.join(root,'content/character-publication.json'));if(digest(publicationBytes)!=='787610541069c0e3d52d0b4a6924fc6609af688dc3126a12f316b8c4154d8d29')throw Error('Unreviewed character publication facts');const publication=JSON.parse(publicationBytes),publicationBySlug=new Map(publication.characters.map(c=>[c.slug,c]));
+ const extraBytes=fs.readFileSync(path.join(root,'content/extra.json'));if(digest(extraBytes)!=='974ea973641e6da08c6eb51c4c217f486aa09a5b57a298c043523205f120cadd')throw Error('Unreviewed extra UI content');const extra=JSON.parse(extraBytes);
  const tasksBytes=fs.readFileSync(path.join(root,'content/tasks.json'));if(digest(tasksBytes)!=='a163dce0b896d4034aa34e519cd8a5692412471fe8d001501dda32892b16895e')throw Error('Unreviewed task content');const tasks=JSON.parse(tasksBytes);
  const inventoryBytes=fs.readFileSync(path.join(root,'content/banner-inventory.json'));if(digest(inventoryBytes)!=='fe8b799647cdeaf578307be8eb68cce3e0ee1d0ad2d28910f127f3a975dedc8a')throw Error('Unreviewed banner inventory');const inventory=JSON.parse(inventoryBytes);for(const banner of extra.banners)banner.inventory=inventory[banner.slug];
  const approvedAssets={
@@ -177,7 +177,15 @@ export function build({preview=false,output=path.join(root,'dist')}={}){
 "maps/sandtable-point.webp":"042f03da363052bf24b3bc04964886417d2205d25be2745e5182a11a52bd8aa0",
 "maps/sandtable-nameplate-hover.webp":"cac2f71d73d574ca196a65df51115f9d9b722ab063012976ad11c70037396b25",
 "maps/sandtable-nameplate.webp":"17d7385cb55ca1a423f54c4757458593edcebe71fc5006f013bed39d03ec71ad",
-"maps/world-sandtable.webp":"b42e61c7f84227fd941fa9a246d75def41227746f6e12eff9ea44ec4a318ba5d",
+"maps/world-sandtable.webp":"4b932f7bf4b5694add9e68f14b18020b86ea693c3c82abdf9887c77699ce742f",
+"maps/marker-stone-mirror.webp":"d6fe41025ad5dad70eef6d47bdd591de4e6b28fa9eabf45ca130cae3bd53f106",
+"maps/mirror-cave-passage-cover-01.webp":"ceac28cffe98d5b0c5f10e8dd00f9cc0c765b138ec335d081a47e5e0c189dab8",
+"maps/mirror-cave-passage-cover-02.webp":"697711a0c5dc8804b72bb8281452d40806cccb5caffa42c32bed87cb87c421c2",
+"maps/mirror-cave-passage-cover-03.webp":"2c4cc19351eb81d2e0aad9a24ec94c07b4c3694db43f1fb087590102b0ed97e2",
+"maps/mirror-cave-passage-cover-04.webp":"e0858cc1c240ead584b7179b88f2e0d57e29036669c6253aadd59bfc963469d2",
+"maps/mirror-cave-passage-cover-05.webp":"8970df484b4c476b20edd6dc610aa60cc6a5ada7ab7d06ebf0e31330d68e9d6e",
+"maps/mirror-cave-passage-cover-06.webp":"961da01c51dfbc0c0cf46524cdd4d2e788016a865391fbbe194fc7281efedf7b",
+"maps/mirror-cave-terrain.webp":"87d23158190f1cf8fa474b6de546e2e50565b8df2023adbf76161ef0341d9090",
 "banners/permanent-recruitment.webp":"d8f5ee58935a2cf8c456040c8bb9721a9d05b5584ad295efb4376ffd88fca1a6",
 "banners/beginner-recording.webp":"fea031a2c6c56d02c93ab03d9e183de317bb5068f236571e5d1394c8b418023c",
 "banners/thousand-transformations.webp":"0aa83b13627aee2614e9114caea4f0c915ab9354164615dd459a1d8127a409c4",
@@ -316,6 +324,13 @@ export function build({preview=false,output=path.join(root,'dist')}={}){
   "characters/portraits/character-aiti.png": "098beac83115145d2c9f1e6ad545e4021d5ecb780fed91e6fd4b2c6f94c192dc",
   "characters/portraits/character-mata.png": "2074db71cb09de38f5cd7b77617a0e8d230f4b23ebd0fa3811a554b138d63331",
   "characters/portraits/character-litlisi.png": "a5c1197bd4c1e4c616c76e551bc002d356e31b1e44d7d85f8d9a4e7eb90b29ff",
+
+  "characters/portraits/character-sela.png": "a4f62362323b17b1f1e0d12122ac5fa8d9364aab1c84b1d7cfd3db7c79172aa4",
+  "characters/illustrations/art-sela.webp": "90fe8bf8b2a1b730ee51cb42e8f35eacf42e405c512c69dc2a62ea7c8bea74e1",
+  "characters/illustrations/art-sela-card.webp": "bf050c6d2112981bd69e098f2a0408e65ac8472c679f14b74be2ea354d960391",
+  "characters/portraits/character-buleizi.png": "c54716b2f0e18c364652575ee87df18d63a7e25ef4e0327c1e861bc55b0a79da",
+  "characters/illustrations/art-buleizi.webp": "208b39ef344e31746f006579f9595e1b39238842b524cbfcad1bffeefc7a1384",
+  "characters/illustrations/art-buleizi-card.webp": "263ef5f5aa86724c7f91731e696ed41d9317c1847a7601c4df782c5f10f0d1b4",
   "characters/illustrations/art-luoxi.webp": "de728fa96f59b1c7084b2681e17705e8858b8c8c346ee02775b10221c63d2bb4",
   "characters/illustrations/art-luoxi-card.webp": "5d10bde9ce665351105414b93b6d839beb7acb02c795a34c78f14b77e50725c4",
   "characters/illustrations/art-lita.webp": "77618f35c4497bc52b7b516b1d5c0a38df329e26450793286941fcd96cbf2133",

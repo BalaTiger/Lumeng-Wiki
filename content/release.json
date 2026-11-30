@@ -3,7 +3,7 @@
   "version": "正式客户端基线",
   "boundaryDate": "2026-10-13",
   "reviewedOn": "2026-10-27",
-  "scope": "固定正式版本资料；正式服已确认10名A级及6名S级角色。属性按无装备、无校准和密录加成展示；技能、校准、密录、服饰采用正常UI显示字段。诗凛缺少面板绑定的一组技能不收录。",
+  "scope": "固定正式版本资料；正式服已确认10名A级及8名S级角色。属性按无装备、无校准和密录加成展示；技能、校准、密录、服饰采用正常UI显示字段。诗凛缺少面板绑定的一组技能不收录。",
   "allowedFields": [
     "name",
     "type",
@@ -14,7 +14,7 @@
     "brilliant-diamonds",
     "primal-crystal"
   ],
-  "gameDigest": "225b43460fa7ee24cf45feeef5921dfbdbebb332df3c04a1a215134a6fe4526a",
+  "gameDigest": "ca79617cf54be4451e3c425a443673e3e144bd63952f710d8e6e2971ca345b36",
   "reviewedCharacters": [
     "he-yulian",
     "frieze",
@@ -31,7 +31,9 @@
     "take",
     "aiti",
     "mata",
-    "litlisi"
+    "litlisi",
+    "sela",
+    "buleizi"
   ],
   "characterFields": [
     "name",

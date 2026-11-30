@@ -79,7 +79,17 @@
     {
       "slug": "litlisi",
       "availability": "限定",
-      "releasedOn": null
+      "releasedOn": "2026-10-15"
+    },
+    {
+      "slug": "sela",
+      "availability": "限定",
+      "releasedOn": "2026-11-26"
+    },
+    {
+      "slug": "buleizi",
+      "availability": "限定",
+      "releasedOn": "2026-11-05"
     }
   ]
 }

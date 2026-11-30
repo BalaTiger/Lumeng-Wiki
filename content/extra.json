@@ -805,6 +805,42 @@
       "growth": [
         "地区与区域随游戏内探索进度开放。"
       ]
+    },
+    {
+      "slug": "mirror-cave",
+      "name": "镜影岩洞",
+      "kind": "map",
+      "type": "地区",
+      "quality": "",
+      "description": "旧日矿坑、仪式之所、雾村、黯光之地、侵蚀岩窟",
+      "icon": "assets/maps/mirror-cave-terrain.webp",
+      "source": "世界地图地区列表",
+      "properties": [
+        {
+          "label": "区域",
+          "value": "旧日矿坑"
+        },
+        {
+          "label": "区域",
+          "value": "仪式之所"
+        },
+        {
+          "label": "区域",
+          "value": "雾村"
+        },
+        {
+          "label": "区域",
+          "value": "黯光之地"
+        },
+        {
+          "label": "区域",
+          "value": "侵蚀岩窟"
+        }
+      ],
+      "effects": [],
+      "growth": [
+        "跟随主线从巨坑底部的往日残骸进入旧日矿坑。解锁后，可在世界地图选择镜影岩洞。"
+      ]
     }
   ],
   "outfits": [
@@ -921,6 +957,18 @@
       "index": 1,
       "name": "绮夜寐影",
       "image": "assets/outfits/litlisi-1.webp"
+    },
+    {
+      "role": "sela",
+      "index": 0,
+      "name": "日常装扮",
+      "image": "assets/characters/illustrations/art-sela.webp"
+    },
+    {
+      "role": "buleizi",
+      "index": 0,
+      "name": "日常装扮",
+      "image": "assets/characters/illustrations/art-buleizi.webp"
     }
   ]
 }

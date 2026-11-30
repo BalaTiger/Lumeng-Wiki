@@ -4031,6 +4031,22 @@
         "costs": [],
         "href": "article/banner-thousand-transformations/"
       }
+    ],
+    "sela": [
+      {
+        "name": "心之所见",
+        "condition": "限定刻录开放期间；消耗高能频带。",
+        "costs": [],
+        "href": null
+      }
+    ],
+    "buleizi": [
+      {
+        "name": "于风沙中轰鸣",
+        "condition": "限定刻录开放期间；消耗高能频带。",
+        "costs": [],
+        "href": null
+      }
     ]
   },
   "outfits": [
@@ -4270,6 +4286,30 @@
               "href": "article/primal-crystal/"
             }
           ],
+          "href": null
+        }
+      ]
+    },
+    {
+      "role": "sela",
+      "index": 0,
+      "sources": [
+        {
+          "name": "初始服饰",
+          "condition": "获得该御能者后可使用。",
+          "costs": [],
+          "href": null
+        }
+      ]
+    },
+    {
+      "role": "buleizi",
+      "index": 0,
+      "sources": [
+        {
+          "name": "初始服饰",
+          "condition": "获得该御能者后可使用。",
+          "costs": [],
           "href": null
         }
       ]
